@@ -1,0 +1,27 @@
+---
+title: "GetItem"
+description: "Récupère un emplacement qui contient l’objet demandé."
+---
+
+# GetItem
+
+Récupère un emplacement qui contient l’objet demandé.
+
+## Signature
+
+```lua
+YRM.Inventory.GetItem(player, itemName)
+```
+
+`itemName` correspond à l’identifiant Lua de l’objet. Si plusieurs cases correspondent, la fonction renvoie la première rencontrée.
+
+## Retour
+
+La table de la case, puis son numéro, ou `nil` si l’objet est absent.
+
+## Exemple
+
+```lua
+local item, slot = YRM.Inventory.GetItem(player, "bread")
+if item then print(slot, item.count) end
+```

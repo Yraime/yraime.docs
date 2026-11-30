@@ -1,0 +1,26 @@
+---
+title: "UseItem"
+description: "Utilise l’objet d’un emplacement côté serveur."
+---
+
+# UseItem
+
+Utilise l’objet d’un emplacement côté serveur.
+
+## Signature
+
+```lua
+YRM.Inventory.UseItem(player, slot)
+```
+
+La définition doit autoriser l’utilisation. Le serveur exécute le comportement associé à l’objet et signale les usages réussis via `YRM:Inventory:OnItemUsed`.
+
+## Retour
+
+`true` après un usage réussi, sinon `false`.
+
+## Exemple
+
+```lua
+local used = YRM.Inventory.UseItem(player, 1)
+```

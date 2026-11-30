@@ -1,0 +1,28 @@
+---
+title: "GetAllItems"
+description: "Liste les définitions enregistrées."
+---
+
+# GetAllItems
+
+Liste les définitions enregistrées.
+
+## Signature
+
+```lua
+YRM.Inventory.GetAllItems()
+```
+
+La table est indexée par identifiant d’objet. Parcourez-la avec `pairs`.
+
+## Retour
+
+La table des définitions d’objets.
+
+## Exemple
+
+```lua
+for name, definition in pairs(YRM.Inventory.GetAllItems()) do
+    print(name, definition.label)
+end
+```

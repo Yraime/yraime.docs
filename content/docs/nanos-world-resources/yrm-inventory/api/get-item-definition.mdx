@@ -1,0 +1,27 @@
+---
+title: "GetItemDefinition"
+description: "Récupère la définition d’un type d’objet."
+---
+
+# GetItemDefinition
+
+Récupère la définition d’un type d’objet.
+
+## Signature
+
+```lua
+YRM.Inventory.GetItemDefinition(name)
+```
+
+L’identifiant est recherché indépendamment de la casse. Cette fonction lit la configuration du type d’objet.
+
+## Retour
+
+La définition correspondante ou `nil` si elle est inconnue.
+
+## Exemple
+
+```lua
+local definition = YRM.Inventory.GetItemDefinition("water")
+if definition then print(definition.label, definition.weight) end
+```

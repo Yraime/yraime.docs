@@ -1,0 +1,13 @@
+{
+  "title": "YRM Lib",
+  "pages": [
+    "notifications",
+    "dialog",
+    "form",
+    "contextmenu",
+    "progressbar",
+    "progressbarcircle",
+    "arrowmenu",
+    "..."
+  ]
+}

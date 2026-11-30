@@ -1,0 +1,26 @@
+---
+title: "Clear"
+description: "Vide l’inventaire d’un joueur."
+---
+
+# Clear
+
+Vide l’inventaire d’un joueur.
+
+## Signature
+
+```lua
+YRM.Inventory.Clear(player)
+```
+
+L’opération vide aussi l’emplacement du sac. Le serveur synchronise l’interface et sauvegarde si `AutoSave` est activé.
+
+## Retour
+
+Aucune valeur de retour.
+
+## Exemple
+
+```lua
+YRM.Inventory.Clear(player)
+```

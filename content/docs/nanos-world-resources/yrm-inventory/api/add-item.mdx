@@ -1,0 +1,27 @@
+---
+title: "AddItem"
+description: "Ajoute un objet à l’inventaire d’un joueur."
+---
+
+# AddItem
+
+Ajoute un objet à l’inventaire d’un joueur.
+
+## Signature
+
+```lua
+YRM.Inventory.AddItem(player, itemName, count, metadata, targetSlot)
+```
+
+`count` vaut `1` par défaut. `targetSlot` privilégie un emplacement. La quantité restante peut être répartie entre d’autres emplacements. `metadata` initialise l’état individuel pris en charge, comme la durabilité.
+
+## Retour
+
+`true` si l’ajout réussit, ou `false, message` en cas de refus.
+
+## Exemple
+
+```lua
+local ok, message = YRM.Inventory.AddItem(player, "water", 2)
+if not ok then print(message) end
+```

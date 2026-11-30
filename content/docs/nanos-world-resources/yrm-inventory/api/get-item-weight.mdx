@@ -1,0 +1,26 @@
+---
+title: "GetItemWeight"
+description: "Calcule le poids d’une quantité d’un type d’objet."
+---
+
+# GetItemWeight
+
+Calcule le poids d’une quantité d’un type d’objet.
+
+## Signature
+
+```lua
+YRM.Inventory.GetItemWeight(itemName, count)
+```
+
+`count` vaut `1` par défaut.
+
+## Retour
+
+Le poids total en grammes, ou `0` si l’objet est inconnu.
+
+## Exemple
+
+```lua
+local grams = YRM.Inventory.GetItemWeight("water", 2)
+```

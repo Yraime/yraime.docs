@@ -1,0 +1,39 @@
+---
+title: "API serveur"
+description: "Référence Lua de YRM.Inventory."
+---
+
+# API serveur
+
+Déclarez `yrm-inventory` dans `packages_requirements` de votre package pour utiliser `YRM.Inventory` côté serveur.
+
+## Objets et emplacements
+
+- [AddItem](./add-item.mdx) Ajoute un objet à l’inventaire d’un joueur.
+- [RemoveItem](./remove-item.mdx) Retire un objet de l’inventaire.
+- [HasItem](./has-item.mdx) Vérifie si un joueur possède une quantité donnée.
+- [GetItem](./get-item.mdx) Récupère un emplacement qui contient l’objet demandé.
+- [GetPlayerInventory](./get-player-inventory.mdx) Récupère les emplacements d’un joueur.
+- [SwapSlots](./swap-slots.mdx) Déplace, fusionne ou échange des cases.
+- [SplitStack](./split-stack.mdx) Déplace une partie d’une pile vers une autre case.
+- [GiveItem](./give-item.mdx) Transfère un objet vers un joueur à proximité.
+- [DropItem](./drop-item.mdx) Dépose un objet au sol.
+- [UseItem](./use-item.mdx) Utilise l’objet d’un emplacement côté serveur.
+- [Clear](./clear.mdx) Vide l’inventaire d’un joueur.
+
+## Poids et capacité
+
+- [CanCarryItem](./can-carry-item.mdx) Vérifie la capacité disponible pour un objet.
+- [GetInventoryWeight](./get-inventory-weight.mdx) Calcule le poids actuel du contenu de l’inventaire.
+- [GetMaxWeight](./get-max-weight.mdx) Renvoie la capacité maximale de poids.
+- [GetMaxSlots](./get-max-slots.mdx) Renvoie le nombre de cases accessibles au joueur.
+- [GetItemWeight](./get-item-weight.mdx) Calcule le poids d’une quantité d’un type d’objet.
+- [FormatWeight](./format-weight.mdx) Formate un poids pour l’affichage.
+
+## Définitions et intégration
+
+- [RegisterItem](./register-item.mdx) Enregistre une définition d’objet depuis Lua.
+- [GetItemDefinition](./get-item-definition.mdx) Récupère la définition d’un type d’objet.
+- [GetAllItems](./get-all-items.mdx) Liste les définitions enregistrées.
+- [RegisterUsableItem](./register-usable-item.mdx) Associe une fonction serveur à l’utilisation d’un objet.
+- [Événements](./evenements.mdx) Écouter les ajouts, les retraits et les utilisations.

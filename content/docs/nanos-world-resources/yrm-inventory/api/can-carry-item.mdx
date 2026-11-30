@@ -1,0 +1,26 @@
+---
+title: "CanCarryItem"
+description: "Vérifie la capacité disponible pour un objet."
+---
+
+# CanCarryItem
+
+Vérifie la capacité disponible pour un objet.
+
+## Signature
+
+```lua
+YRM.Inventory.CanCarryItem(player, itemName, count)
+```
+
+La vérification prend en compte le poids, les piles, les emplacements disponibles et le sac équipé.
+
+## Retour
+
+`true` si la quantité tient, ou `false` avec la raison du refus quand elle est disponible.
+
+## Exemple
+
+```lua
+local canCarry, reason = YRM.Inventory.CanCarryItem(player, "water", 2)
+```

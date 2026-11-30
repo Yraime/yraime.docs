@@ -1,0 +1,20 @@
+---
+title: "Événements"
+description: "Écouter les changements de l’inventaire côté serveur."
+---
+
+# Événements
+
+| Événement serveur | Arguments | Déclenchement |
+| --- | --- | --- |
+| `YRM:Inventory:OnItemAdded` | `(player, definition, count)` | Après un ajout réussi. |
+| `YRM:Inventory:OnItemRemoved` | `(player, definition, count)` | Après un retrait réussi. |
+| `YRM:Inventory:OnItemUsed` | `(player, definition, itemData)` | Après une utilisation réussie. |
+
+```lua
+Events.Subscribe("YRM:Inventory:OnItemUsed", function(player, definition, itemData)
+    if definition.name == "water" then
+        print("Eau utilisée dans l’emplacement " .. itemData.slot)
+    end
+end)
+```

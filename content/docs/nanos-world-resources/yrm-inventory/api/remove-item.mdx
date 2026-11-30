@@ -1,0 +1,26 @@
+---
+title: "RemoveItem"
+description: "Retire un objet de l’inventaire."
+---
+
+# RemoveItem
+
+Retire un objet de l’inventaire.
+
+## Signature
+
+```lua
+YRM.Inventory.RemoveItem(player, itemName, count, metadata, slot)
+```
+
+`count` vaut `1` par défaut. Renseignez `slot` pour viser une case. Passez `nil` pour `metadata`. Le paramètre existe dans la signature et le retrait filtre par identifiant et emplacement.
+
+## Retour
+
+`true` si la quantité est retirée, ou `false, message` si le retrait échoue.
+
+## Exemple
+
+```lua
+local ok, message = YRM.Inventory.RemoveItem(player, "bread", 1, nil, 4)
+```

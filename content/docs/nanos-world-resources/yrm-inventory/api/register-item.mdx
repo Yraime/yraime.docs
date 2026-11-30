@@ -1,0 +1,30 @@
+---
+title: "RegisterItem"
+description: "Enregistre une définition d’objet depuis Lua."
+---
+
+# RegisterItem
+
+Enregistre une définition d’objet depuis Lua.
+
+## Signature
+
+```lua
+YRM.Inventory.RegisterItem(name, data)
+```
+
+Utilisez un identifiant unique. La table accepte les champs de la [définition d’objet](../objets.mdx), notamment `label`, `weight`, `stack`, `max` et `usable`. Un identifiant déjà enregistré est remplacé.
+
+## Retour
+
+`true` lorsque la définition est enregistrée, `false` si les arguments sont invalides.
+
+## Exemple
+
+```lua
+YRM.Inventory.RegisterItem("access_card", {
+    label = "Carte d’accès",
+    weight = 20,
+    usable = false,
+})
+```

@@ -1,0 +1,26 @@
+---
+title: "GetMaxWeight"
+description: "Renvoie la capacité maximale de poids."
+---
+
+# GetMaxWeight
+
+Renvoie la capacité maximale de poids.
+
+## Signature
+
+```lua
+YRM.Inventory.GetMaxWeight(player)
+```
+
+La valeur serveur inclut le bonus du sac équipé lorsqu’il en fournit un.
+
+## Retour
+
+La capacité en grammes.
+
+## Exemple
+
+```lua
+local maxGrams = YRM.Inventory.GetMaxWeight(player)
+```

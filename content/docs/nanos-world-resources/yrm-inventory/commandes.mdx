@@ -1,0 +1,15 @@
+---
+title: "Commandes"
+description: "Commandes d’inventaire et d’administration."
+---
+
+# Commandes
+
+| Commande | Accès | Action |
+| --- | --- | --- |
+| `/inventory`, `/inv` | Joueur | Ouvre ou ferme son inventaire. |
+| `/giveitem <cible> <objet> [quantité]` | Admin | Ajoute des objets à l’inventaire de la cible. |
+| `/removeitem <cible> <objet> [quantité]` | Admin | Retire des objets de l’inventaire de la cible. |
+| `/clearinventory [cible]`, `/clearinv [cible]` | Admin | Vide l’inventaire ciblé. Sans cible, vide le vôtre. |
+
+La cible peut être un ID de joueur, un SteamID ou un nom. La quantité vaut 1 par défaut. Les trois commandes d’administration sont également disponibles dans la console serveur sans le préfixe `/`. Dans la console, `clearinventory` demande une cible.

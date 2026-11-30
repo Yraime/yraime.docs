@@ -1,0 +1,30 @@
+---
+title: "RegisterUsableItem"
+description: "Associe une fonction serveur à l’utilisation d’un objet."
+---
+
+# RegisterUsableItem
+
+Associe une fonction serveur à l’utilisation d’un objet.
+
+## Signature
+
+```lua
+YRM.Inventory.RegisterUsableItem(itemName, callback)
+```
+
+L’objet doit déclarer `usable = true`. Le callback reçoit `(player, itemData)`. S’il retourne `false`, l’usage est refusé. Pour un consommable, retirez la quantité du slot utilisé dans le callback.
+
+## Retour
+
+La fonction enregistre le callback. Elle ne renvoie pas de valeur.
+
+## Exemple
+
+```lua
+YRM.Inventory.RegisterUsableItem("access_card", function(player, itemData)
+    local removed = YRM.Inventory.RemoveItem(player, itemData.name, 1, nil, itemData.slot)
+    if not removed then return false end
+    print("Carte utilisée")
+end)
+```

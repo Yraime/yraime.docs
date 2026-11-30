@@ -1,0 +1,27 @@
+---
+title: "GetInventoryWeight"
+description: "Calcule le poids actuel du contenu de l’inventaire."
+---
+
+# GetInventoryWeight
+
+Calcule le poids actuel du contenu de l’inventaire.
+
+## Signature
+
+```lua
+YRM.Inventory.GetInventoryWeight(player)
+```
+
+Le poids inclut les objets portés et s’exprime en grammes.
+
+## Retour
+
+Le poids total sous forme numérique.
+
+## Exemple
+
+```lua
+local grams = YRM.Inventory.GetInventoryWeight(player)
+print(YRM.Inventory.FormatWeight(grams))
+```

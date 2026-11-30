@@ -1,0 +1,26 @@
+---
+title: "SplitStack"
+description: "Déplace une partie d’une pile vers une autre case."
+---
+
+# SplitStack
+
+Déplace une partie d’une pile vers une autre case.
+
+## Signature
+
+```lua
+YRM.Inventory.SplitStack(player, fromSlot, toSlot, count)
+```
+
+`count` vaut `1` par défaut. Choisissez une case vide ou compatible et une quantité inférieure à la pile d’origine pour la diviser.
+
+## Retour
+
+`true` si le déplacement réussit, ou `false` si l’opération est refusée.
+
+## Exemple
+
+```lua
+local split = YRM.Inventory.SplitStack(player, 6, 8, 2)
+```

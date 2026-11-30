@@ -1,95 +1,57 @@
 ---
 title: "ProgressBar"
-description: "Afficher une barre de progression avec yrm-lib."
+description: "Afficher une barre de progression horizontale avec yrm-lib."
 ---
 
-# YRM.ProgressBar
+# ProgressBar
 
-`YRM.ProgressBar` permet d'afficher une barre de progression pendant une opération. Le module peut également permettre au joueur d'annuler l'opération selon la configuration utilisée.
+`YRM.ProgressBar` affiche une barre horizontale sur fond transparent. Le texte reste au-dessus de la barre, avec le pourcentage à droite. Pour afficher un anneau, utilisez [ProgressBarCircle](./progressbarcircle.mdx).
 
-## Utilisation
+## Côté serveur
 
-La fonction `YRM.ProgressBar` accepte une table de configuration Lua et une fonction de callback appelée à la fin de l'opération.
-
-### Syntaxe
+Passez le joueur destinataire en premier argument. Le callback facultatif reçoit `(player, result)`.
 
 ```lua
-YRM.ProgressBar({
-    label = "Chargement...",
-    duration = 10000,
-    canCancel = true
-}, function(result)
-    if result and result.cancelled then
-        print("Opération annulée")
-    else
-        print("Opération terminée")
-    end
-end)
-```
-
-## Paramètres
-
-| Paramètre | Type | Obligatoire | Description |
-|---|---|---|---|
-| `label` | `string` | Non confirmé | Texte affiché pendant la progression. |
-| `duration` | `number` | Non confirmé | Durée de la progression, exprimée en millisecondes dans l'exemple. |
-| `canCancel` | `boolean` | Non confirmé | Indique si l'opération peut être annulée. |
-| `callback` | `function` | Non confirmé | Fonction appelée pour traiter le résultat de l'opération. |
-
-## Gestion du résultat
-
-Le callback reçoit un résultat permettant de distinguer une annulation d'une opération terminée.
-
-| Paramètre | Type | Description |
-|---|---|---|
-| `result` | `table` | Résultat renvoyé au callback. |
-| `result.cancelled` | `boolean` | Indique si l'opération a été annulée. |
-
-## Exemple simple
-
-Afficher une progression de 10 secondes avec la possibilité d'annuler.
-
-```lua
-YRM.ProgressBar({
-    label = "Chargement...",
-    duration = 10000,
-    canCancel = true
-}, function(result)
-    if result and result.cancelled then
-        print("Opération annulée")
-    else
-        print("Opération terminée")
-    end
-end)
-```
-
-## Exemples d'utilisation
-
-### Réparation d'un véhicule
-
-```lua
-YRM.ProgressBar({
-    label = "Réparation du véhicule...",
+YRM.ProgressBar(player, {
+    label = "Réparation en cours…",
     duration = 8000,
-    canCancel = true
-}, function(result)
-    if result and result.cancelled then
+    color = "#3b82f6",
+    canCancel = true,
+}, function(target, result)
+    if result.cancelled then
         print("Réparation annulée")
-        return
+    elseif result.completed then
+        print("Progression terminée")
     end
-
-    print("Réparation terminée")
 end)
 ```
 
-### Chargement sans annulation
+## Côté client
+
+La progression s’affiche pour le joueur local. Le callback facultatif reçoit uniquement `result`.
 
 ```lua
 YRM.ProgressBar({
-    label = "Chargement des données...",
-    duration = 5000,
-    canCancel = false
+    label = "Chargement…",
+    duration = 3000,
 }, function(result)
-    print("Chargement terminé")
+    if result.completed then
+        print("Chargement terminé")
+    end
 end)
 ```
+
+## Options
+
+| Option | Type | Par défaut | Effet |
+| --- | --- | --- | --- |
+| `label` | `string` | `"Chargement..."` | Texte affiché pendant l’opération. |
+| `duration` | `number` | `YRM.Config.ProgressDuration` (3 000 ms) | Durée en millisecondes, de 100 à 120 000. |
+| `color` | `string` | Blanc | Couleur CSS du remplissage, par exemple `"#3b82f6"`. Une couleur invalide utilise le blanc. |
+| `canCancel` | `boolean` | `false` | Autorise l’annulation avec la touche **X**. L’indication d’annulation est masquée. |
+
+## Résultat
+
+À la fin de la progression, le callback reçoit `{ completed = true }`. Une annulation ou le remplacement par une nouvelle progression renvoie `{ cancelled = true }`. Comme le résultat serveur vient du client, validez côté serveur les conditions de l’action avant d’accorder un objet ou une récompense.
+
+En jeu, `/yrm-progress-bar` lance une démo de 10 secondes annulable avec **X**.

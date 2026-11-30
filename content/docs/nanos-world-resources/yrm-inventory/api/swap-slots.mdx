@@ -1,0 +1,26 @@
+---
+title: "SwapSlots"
+description: "Déplace, fusionne ou échange des cases."
+---
+
+# SwapSlots
+
+Déplace, fusionne ou échange des cases.
+
+## Signature
+
+```lua
+YRM.Inventory.SwapSlots(player, fromSlot, toSlot, count)
+```
+
+L’omission de `count` déplace toute la pile si la case cible est vide. Spécifiez une quantité inférieure à la pile pour un transfert partiel.
+
+## Retour
+
+`true` si l’opération réussit, ou `false` si elle est refusée.
+
+## Exemple
+
+```lua
+local moved = YRM.Inventory.SwapSlots(player, 6, 8)
+```

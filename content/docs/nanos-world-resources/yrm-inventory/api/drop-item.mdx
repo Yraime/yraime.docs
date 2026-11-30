@@ -1,0 +1,26 @@
+---
+title: "DropItem"
+description: "Dépose un objet au sol."
+---
+
+# DropItem
+
+Dépose un objet au sol.
+
+## Signature
+
+```lua
+YRM.Inventory.DropItem(player, slot, count)
+```
+
+`slot` désigne la case du joueur. `count` vaut `1` par défaut. Le dépôt dépend de `EnableGroundDrops` et utilise le colis à proximité ou en crée un.
+
+## Retour
+
+`true` si le dépôt réussit, ou `false` si l’opération est refusée.
+
+## Exemple
+
+```lua
+local dropped = YRM.Inventory.DropItem(player, 6, 1)
+```

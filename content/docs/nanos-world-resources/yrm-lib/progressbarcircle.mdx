@@ -1,0 +1,42 @@
+---
+title: "ProgressBarCircle"
+description: "Afficher une progression circulaire avec yrm-lib."
+---
+
+# ProgressBarCircle
+
+`YRM.ProgressBarCircle` affiche un anneau transparent qui se remplit autour du pourcentage. Le texte se trouve sous l’anneau. Le remplissage est blanc par défaut et l’option `color` permet de choisir une autre couleur.
+
+## Côté serveur
+
+Le callback facultatif reçoit `(player, result)`.
+
+```lua
+YRM.ProgressBarCircle(player, {
+    label = "Réparation en cours…",
+    duration = 8000,
+    color = "#3b82f6",
+    canCancel = true,
+}, function(target, result)
+    if result.completed then
+        print("Progression terminée")
+    end
+end)
+```
+
+## Côté client
+
+Le callback facultatif reçoit uniquement `result`.
+
+```lua
+YRM.ProgressBarCircle({
+    label = "Chargement…",
+    duration = 3000,
+})
+```
+
+## Options et résultat
+
+Le cercle utilise les mêmes [options](./progressbar.mdx#options) et le même [résultat](./progressbar.mdx#r%C3%A9sultat) que la barre horizontale. Avec `canCancel = true`, le joueur peut annuler avec **X**.
+
+En jeu, `/yrm-progress-bar-circle` lance une démo de 10 secondes annulable avec **X**.

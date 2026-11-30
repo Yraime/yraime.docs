@@ -1,0 +1,29 @@
+---
+title: "Objets"
+description: "Définir des objets, des icônes et de l’équipement."
+---
+
+# Objets
+
+Dans `Shared/Items.lua`, ajoutez une entrée à `YRM.Items` avec un identifiant unique. Le poids est exprimé en grammes et `max` fixe la quantité par pile.
+
+```lua
+["access_card"] = {
+    label = "Carte d’accès",
+    description = "Carte remise à l’accueil.",
+    weight = 20,
+    stack = true,
+    max = 5,
+    usable = false,
+},
+```
+
+Pour afficher une icône, placez `access_card.png` dans `Client/UI/items/`. Le nom du PNG doit correspondre à l’identifiant Lua.
+
+Un objet utilisable déclare `usable = true`. Utilisez [`RegisterUsableItem`](./api/register-usable-item.mdx) côté serveur pour définir son comportement. Le callback reçoit `(player, itemData)` et peut retourner `false` pour refuser l’utilisation. Si l’objet doit être consommé, retirez-le dans le callback avec `RemoveItem` en précisant `itemData.slot`.
+
+### Équipement
+
+Les définitions `backpack`, `weapon_pistol` et `ammo_pistol` fournissent des exemples. Un sac utilise `extraSlots` et `extraWeight`. Une arme utilise une classe de `default-weapons` via `weapon`. L’arme et ses munitions partagent le même `ammoType`. Les munitions définissent `ammo = true`.
+
+Le rechargement retire de la réserve uniquement les cartouches chargées. Le chargeur est conservé avec l’objet. `durability` fixe la condition initiale d’un objet et `wear` la perte par utilisation ou tir.

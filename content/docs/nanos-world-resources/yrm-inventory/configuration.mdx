@@ -1,0 +1,21 @@
+---
+title: "Configuration"
+description: "Régler la capacité, les touches, les dépôts et la sauvegarde."
+---
+
+# Configuration
+
+Modifiez `Packages/yrm-inventory/Shared/Config.lua`.
+
+| Paramètre | Valeur par défaut | Utilisation |
+| --- | --- | --- |
+| `Slots` | `25` | Nombre d’emplacements avec les cinq raccourcis inclus, avant bonus du sac. |
+| `MaxWeight` | `10000` | Poids maximal de base en grammes, soit 10 kg. |
+| `WeightUnit` | `"kg"` | Unité affichée, `"kg"` ou `"g"`. |
+| `OpenKey`, `SecondaryOpenKey` | `"Tab"`, `"I"` | Touches d’ouverture et de fermeture. |
+| `EnableGroundDrops` | `true` | Autorise les dépôts au sol. |
+| `DefaultDropProp` | `"nanos-world::SM_CartonBox_02"` | Modèle du colis au sol. |
+| `MaxDropDistance` | `250` | Distance maximale d’interaction avec un colis, en centimètres. |
+| `DropTimeout` | `300` | Durée de vie du colis en secondes. `0` désactive l’expiration. |
+| `DefaultItems` | Carte d’identité, 2 eaux, 2 pains, téléphone | Objets attribués lors de la première initialisation. |
+| `Persistent`, `AutoSave` | `true`, `true` | Persistance en base et sauvegarde automatique. |

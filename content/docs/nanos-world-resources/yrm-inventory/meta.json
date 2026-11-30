@@ -1,0 +1,11 @@
+{
+  "title": "YRM Inventory",
+  "pages": [
+    "installation",
+    "en-jeu",
+    "configuration",
+    "objets",
+    "commandes",
+    "api"
+  ]
+}

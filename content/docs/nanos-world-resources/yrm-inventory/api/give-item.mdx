@@ -1,0 +1,26 @@
+---
+title: "GiveItem"
+description: "Transfère un objet vers un joueur à proximité."
+---
+
+# GiveItem
+
+Transfère un objet vers un joueur à proximité.
+
+## Signature
+
+```lua
+YRM.Inventory.GiveItem(player, targetPlayer, slot, count)
+```
+
+`slot` désigne la case du donneur. `count` vaut `1` par défaut. Les personnages doivent être à 3,5 m au maximum et le destinataire doit avoir la capacité requise.
+
+## Retour
+
+`true` si le transfert réussit, ou `false` si l’opération est refusée.
+
+## Exemple
+
+```lua
+local given = YRM.Inventory.GiveItem(player, targetPlayer, 6, 1)
+```

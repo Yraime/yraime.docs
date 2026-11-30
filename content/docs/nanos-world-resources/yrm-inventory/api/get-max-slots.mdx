@@ -1,0 +1,26 @@
+---
+title: "GetMaxSlots"
+description: "Renvoie le nombre de cases accessibles au joueur."
+---
+
+# GetMaxSlots
+
+Renvoie le nombre de cases accessibles au joueur.
+
+## Signature
+
+```lua
+YRM.Inventory.GetMaxSlots(player)
+```
+
+La valeur inclut les cinq raccourcis et les cases ajoutées par le sac équipé.
+
+## Retour
+
+Le nombre de cases, sous forme numérique.
+
+## Exemple
+
+```lua
+local maxSlots = YRM.Inventory.GetMaxSlots(player)
+```

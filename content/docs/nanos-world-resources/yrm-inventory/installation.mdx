@@ -1,0 +1,10 @@
+---
+title: "Installation"
+description: "Installer YRM Inventory et activer la persistance."
+---
+
+# Installation
+
+Placez `yrm-inventory` dans le dossier `Packages/` du serveur et activez-le dans la liste `packages` de `Config.toml`. Le package déclare `yrm-core`, `yrm-lib` et `default-weapons` comme dépendances. Installez-les également.
+
+Avec `Persistent = true`, l’inventaire est enregistré en JSON dans la colonne `inventory` de `yrm_players`, via la connexion de `yrm-core`. `AutoSave` active la sauvegarde automatique après modification.

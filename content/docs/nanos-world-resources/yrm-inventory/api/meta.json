@@ -1,0 +1,27 @@
+{
+  "title": "API serveur",
+  "pages": [
+    "add-item",
+    "remove-item",
+    "has-item",
+    "can-carry-item",
+    "get-item",
+    "get-player-inventory",
+    "get-inventory-weight",
+    "get-max-weight",
+    "get-max-slots",
+    "swap-slots",
+    "split-stack",
+    "give-item",
+    "drop-item",
+    "use-item",
+    "register-usable-item",
+    "clear",
+    "register-item",
+    "get-item-definition",
+    "get-all-items",
+    "get-item-weight",
+    "format-weight",
+    "evenements"
+  ]
+}

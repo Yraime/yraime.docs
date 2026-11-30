@@ -1,0 +1,26 @@
+---
+title: "FormatWeight"
+description: "Formate un poids pour l’affichage."
+---
+
+# FormatWeight
+
+Formate un poids pour l’affichage.
+
+## Signature
+
+```lua
+YRM.Inventory.FormatWeight(grams)
+```
+
+Passez une valeur en grammes. L’unité affichée dépend de `WeightUnit`.
+
+## Retour
+
+Une chaîne de caractères telle que `2.50 kg` ou `250 g`.
+
+## Exemple
+
+```lua
+print(YRM.Inventory.FormatWeight(2500))
+```

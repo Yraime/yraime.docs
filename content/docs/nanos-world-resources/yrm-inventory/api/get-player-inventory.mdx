@@ -1,0 +1,28 @@
+---
+title: "GetPlayerInventory"
+description: "Récupère les emplacements d’un joueur."
+---
+
+# GetPlayerInventory
+
+Récupère les emplacements d’un joueur.
+
+## Signature
+
+```lua
+YRM.Inventory.GetPlayerInventory(player)
+```
+
+La table est indexée par numéro d’emplacement et peut contenir des trous. Parcourez-la avec `pairs`. Effectuez les modifications via l’API pour garder la sauvegarde et l’interface synchronisées.
+
+## Retour
+
+La table des emplacements. Le chargement se fait à la première lecture si nécessaire.
+
+## Exemple
+
+```lua
+for slot, item in pairs(YRM.Inventory.GetPlayerInventory(player)) do
+    print(slot, item.name, item.count)
+end
+```

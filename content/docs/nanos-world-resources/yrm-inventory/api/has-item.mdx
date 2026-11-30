@@ -1,0 +1,26 @@
+---
+title: "HasItem"
+description: "Vérifie si un joueur possède une quantité donnée."
+---
+
+# HasItem
+
+Vérifie si un joueur possède une quantité donnée.
+
+## Signature
+
+```lua
+YRM.Inventory.HasItem(player, itemName, count)
+```
+
+`count` vaut `1` par défaut. La fonction cherche dans les emplacements du joueur.
+
+## Retour
+
+Un booléen et la quantité comptabilisée. Dès que la quantité demandée est atteinte, la fonction peut s’arrêter. Utilisez `GetPlayerInventory` pour calculer un total exhaustif.
+
+## Exemple
+
+```lua
+local hasWater = YRM.Inventory.HasItem(player, "water", 2)
+```
